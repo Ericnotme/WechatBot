@@ -3,3 +3,10 @@ chatGPTAccountPool:
     password: password
     session_token: session_token
 chatPrivateTiggerKeyword: ""
+commandReplies:
+  /invest-tracker: |
+    目标：构建“顶尖投资者净收益率追踪”的估算系统（非完全真实值）。
+    1) 数据源：监管披露（13F/Form 4）、持仓/净值付费数据、行情与企业行动、公告/新闻。
+    2) 模型：公开持仓重建组合 -> TWR/IRR；资金流与费用需净值或信函校准。
+    3) 缺口：私募/衍生品用区间估算 + 置信度标注。
+    4) 输出：收益率区间、置信度、更新时间与滞后说明。

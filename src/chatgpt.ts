@@ -221,6 +221,7 @@ export class ChatGPTBot {
   chatGPTPool = new ChatGPTPoole();
   cache = new Cache("cache.json");
   chatPrivateTiggerKeyword = config.chatPrivateTiggerKeyword;
+  commandReplies = config.commandReplies;
   botName: string = "";
   setBotName(botName: string) {
     this.botName = botName;
@@ -251,6 +252,15 @@ export class ChatGPTBot {
   }
   async getGPTMessage(text: string, talkerId: string): Promise<string> {
     return await this.chatGPTPool.sendMessage(text, talkerId);
+  }
+  getCommandReply(text: string): string | null {
+    const trimmed = text.trim();
+    if (!trimmed.startsWith("/")) {
+      return null;
+    }
+    const [rawCommand] = trimmed.split(/\s+/);
+    const command = rawCommand.toLowerCase();
+    return this.commandReplies?.[command] || null;
   }
   // The message is segmented according to its size
   async trySay(
@@ -330,6 +340,11 @@ export class ChatGPTBot {
     }
     if (this.tiggerGPTMessage(rawText, privateChat)) {
       const text = this.cleanMessage(rawText, privateChat);
+      const commandReply = this.getCommandReply(text);
+      if (commandReply) {
+        await this.trySay(privateChat ? talker : room, commandReply);
+        return;
+      }
       if (privateChat) {
         return await this.onPrivateMessage(talker, text);
       } else {
