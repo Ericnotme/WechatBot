@@ -19,6 +19,7 @@ if (fs.existsSync("./config.yaml")) {
     ],
     chatGptRetryTimes: Number(process.env.CHAT_GPT_RETRY_TIMES),
     chatPrivateTiggerKeyword: process.env.CHAT_PRIVATE_TRIGGER_KEYWORD,
+    commandReplies: {},
   };
 }
 dotenv.config();
@@ -35,4 +36,5 @@ export const config: IConfig = {
       ""
     ) ||
     "",
+  commandReplies: configFile.commandReplies || {},
 };
